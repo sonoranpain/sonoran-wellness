@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website style kit | Sonoran Pain and Wellness</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--spw-paper); color: var(--spw-ink); font: 1rem/1.55 var(--spw-font-body); }
+    h1, h2, h3, p, figure, ul { margin: 0; }
+    h1, h2, h3 { font-family: var(--spw-font-display); font-weight: 400; }
+    h1 { font-size: var(--spw-type-h1); line-height: 1.08; }
+    h2 { font-size: var(--spw-type-h2); line-height: 1.15; }
+    h3 { font-size: var(--spw-type-h3); line-height: 1.25; }
+    a { color: var(--spw-terracotta); text-underline-offset: 0.2em; }
+    :focus-visible { outline: 3px solid var(--spw-ink); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 2 * var(--spw-gutter)), var(--spw-container)); margin-inline: auto; }
+    .mast { background: var(--spw-white); border-bottom: 1px solid var(--spw-rule); }
+    .mast .wrap, .title, .section-heading, .resources { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spw-space-4); flex-wrap: wrap; }
+    .mast .wrap { padding-block: 12px; align-items: center; }
+    .mast strong { font-size: var(--spw-type-label); }
+    nav { display: flex; gap: var(--spw-space-4); flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .title { margin-block: var(--spw-section-gap) var(--spw-space-5); }
+    .title p, .caption, .swatch small { color: var(--spw-muted); }
+    .identity { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; border-block: 1px solid var(--spw-rule); background: var(--spw-white); }
+    .identity-copy { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 50ch; }
+    .identity-copy p { margin-block: 1rem; }
+    .logo-panel { min-height: 260px; display: grid; place-items: center; background: var(--spw-sand); padding: var(--spw-space-5); }
+    .logo-window { width: min(100%, 360px); aspect-ratio: 360 / 184; overflow: hidden; position: relative; }
+    /* Original panel at (40, 6), with a 360 x 184 reference window. */
+    .logo-window img { position: absolute; width: 426.666667%; max-width: none; height: auto; left: -11.111111%; top: -3.26087%; }
+    .block { margin-top: var(--spw-section-gap); }
+    .section-heading { margin-bottom: var(--spw-space-4); }
+    .palette { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--spw-space-3); padding: 0; }
+    .swatch { min-width: 0; }
+    .chip { display: block; min-height: 70px; aspect-ratio: 1.75; background: var(--chip); border: 1px solid rgb(27 31 31 / 15%); margin-bottom: 0.65rem; }
+    .swatch strong, .swatch code, .swatch small { display: block; }
+    .swatch small { font-size: 0.875rem; }
+    .type-sheet { display: grid; grid-template-columns: 1.55fr 1fr; }
+    .type-specimen { padding: clamp(1.5rem, 4vw, 3.5rem); background: var(--spw-sand); }
+    .type-specimen h3 { max-width: 17ch; font-size: var(--spw-type-h1); line-height: 1.08; }
+    .type-specimen p { font-size: var(--spw-type-lead); line-height: 1.6; margin-top: var(--spw-space-4); max-width: 44ch; }
+    .type-notes { display: grid; align-content: center; gap: var(--spw-space-4); padding: var(--spw-space-5); background: var(--spw-white); }
+    .type-notes p { max-width: 36ch; }
+    .rule { width: 3rem; height: 3px; background: var(--spw-copper); }
+    .components { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spw-space-5); padding-block: var(--spw-space-4); border-block: 1px solid var(--spw-rule); }
+    .components figure { display: grid; align-content: start; gap: 0.75rem; }
+    .button-sample { width: fit-content; background: var(--spw-terracotta); color: var(--spw-white); padding: 0.7rem 1.25rem; min-height: var(--spw-control-height); border-radius: var(--spw-radius); font-weight: 650; display: inline-flex; align-items: center; }
+    .field-sample { width: min(100%, 20rem); min-height: var(--spw-control-height); border: 1px solid var(--spw-field-border); border-radius: var(--spw-radius); background: var(--spw-white); }
+    .resources { margin-top: var(--spw-section-gap); padding-block: var(--spw-space-4); border-top: 1px solid var(--spw-rule); }
+    @media (max-width: 54rem) {
+      .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .type-sheet { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 40rem) {
+      .identity, .components { grid-template-columns: 1fr; }
+      .mast .wrap, .title, .section-heading { gap: var(--spw-space-2); }
+      .logo-panel { min-height: auto; }
+      .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav { gap: var(--spw-space-3); }
+    }
+    @media print {
+      .mast nav, .resources { display: none; }
+      .wrap { width: 100%; }
+      .block, .title { margin-block: 1.5rem; }
+      .identity, .palette, .type-sheet, .components { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <strong>Sonoran Pain and Wellness</strong>
+      <nav aria-label="Style kit sections">
+        <a href="#identity">Identity</a><a href="#palette">Palette</a><a href="#type">Type</a><a href="#components">Controls</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title"><h1>Website style kit</h1><p>Design reference for the North Phoenix practice</p></div>
+    <section class="identity" id="identity" aria-labelledby="identity-title">
+      <div class="logo-panel">
+        <div class="logo-window">
+          <img src="../Vitality%20Reclaimed%20Regenerative%20Care-1.png" alt="Sonoran Pain and Wellness brochure lockup with a cactus and mountain ridge">
+        </div>
+      </div>
+      <div class="identity-copy">
+        <h2 id="identity-title">Cactus and mountains</h2>
+        <p>The copper ridge, dark cactus, and spaced descriptor come from the first brochure panel. Keep the three parts together on a light ground.</p>
+        <a href="../Vitality%20Reclaimed%20Regenerative%20Care-1.png">View the original panel</a>
+      </div>
+    </section>
+    <section class="block" id="palette" aria-labelledby="palette-title">
+      <div class="section-heading"><h2 id="palette-title">Working palette</h2><p class="caption">Sampled artwork and web neutrals</p></div>
+      <ul class="palette">
+        <li class="swatch"><span class="chip" style="--chip: var(--spw-terracotta)"></span><strong>Terracotta</strong><code>#952B08</code><small>Primary action</small></li>
+        <li class="swatch"><span class="chip" style="--chip: var(--spw-copper)"></span><strong>Copper</strong><code>#DE711E</code><small>Graphic accent</small></li>
+        <li class="swatch"><span class="chip" style="--chip: var(--spw-ink)"></span><strong>Ink</strong><code>#1B1F1F</code><small>Type and focus</small></li>
+        <li class="swatch"><span class="chip" style="--chip: var(--spw-sand)"></span><strong>Sand</strong><code>#FBEEE0</code><small>Section surface</small></li>
+        <li class="swatch"><span class="chip" style="--chip: var(--spw-paper)"></span><strong>Paper</strong><code>#FDF7F2</code><small>Reading surface</small></li>
+        <li class="swatch"><span class="chip" style="--chip: var(--spw-white)"></span><strong>White</strong><code>#FFFFFF</code><small>Field and button type</small></li>
+      </ul>
+    </section>
+    <section class="block" id="type" aria-labelledby="type-title">
+      <div class="section-heading"><h2 id="type-title">Type in context</h2><p class="caption">Homepage specimen</p></div>
+      <div class="type-sheet">
+        <div class="type-specimen">
+          <h3>Regenerative medicine in North Phoenix</h3>
+          <p>If joint pain is changing how you spend your day, bring your questions to Dr. Ruchir Gupta.</p>
+        </div>
+        <div class="type-notes">
+          <span class="rule" aria-hidden="true"></span>
+          <p><strong>Georgia</strong><br>Sentence-case display headings, 40–64px for the page title.</p>
+          <p><strong>System sans</strong><br>20px introductions, 18px body copy, and 16px visible field labels.</p>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="components" aria-labelledby="controls-title">
+      <div class="section-heading"><h2 id="controls-title">Consultation controls</h2><p class="caption">Static specimens</p></div>
+      <div class="components">
+        <figure>
+          <span class="button-sample">Request a consultation</span>
+          <figcaption>White on terracotta · 7.99:1 contrast</figcaption>
+        </figure>
+        <figure>
+          <strong>Phone number</strong><div class="field-sample" aria-hidden="true"></div>
+          <figcaption>Visible label and 48px minimum control height</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap resources"><a href="../brand-guidelines.md">Brand guidelines</a><a href="../sitemap.md">Sitemap and page copy</a><a href="../forms-and-video.md">Forms and video</a></footer>
+</body>
+</html>
