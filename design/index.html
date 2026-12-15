@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Homepage design review | Sonoran Pain and Wellness</title>
+    <link rel="stylesheet" href="assets/tokens.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <link rel="stylesheet" href="assets/review.css">
+  </head>
+  <body>
+    <!-- Keep the exact brochure crop and its printed colors. Use only its pale paper
+         tones as the alpha channel on these internal review surfaces. -->
+    <svg class="print-filter" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <filter id="brochure-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   0 0 -7.286 5.886 0"/>
+        </filter>
+      </defs>
+    </svg>
+    <header class="review-mast">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+      <div class="wrap">
+        <div class="brand"><img src="assets/sonoran-lockup.png" width="360" height="184" alt="Sonoran Pain and Wellness"></div>
+        <a href="#review-notes">Review notes</a>
+      </div>
+    </header>
+    <main class="wrap" id="main-content" tabindex="-1">
+      <div class="review-intro">
+        <h1>Homepage design review</h1>
+        <p>Choose how you’d like to introduce North Phoenix patients to the practice and their first conversation with Dr. Ruchir Gupta.</p>
+      </div>
+      <div class="directions">
+        <article>
+          <a class="preview-shot" href="desert-light.html" aria-label="Preview the Desert Light homepage">
+            <img src="assets/desert-light-preview.webp" width="1000" height="625" alt="Cream homepage with the morning desert framed in an arch.">
+          </a>
+          <h2>Desert Light</h2>
+          <p>An arched view of the desert opens onto a photographic, spacious page. A band of dark ink brings the stem cell evidence into focus.</p>
+          <a class="button forward" href="desert-light.html">Open Desert Light</a>
+        </article>
+        <article>
+          <a class="preview-shot" href="field-guide.html" aria-label="Preview The Field Guide homepage">
+            <img src="assets/field-guide-preview.webp" width="1000" height="625" alt="Ink-colored homepage with a copper botanical engraving and a reading index.">
+          </a>
+          <h2>The Field Guide</h2>
+          <p>A copper botanical illustration opens a patient reading guide. A section index lets readers go straight to the evidence, the physician, or the consultation.</p>
+          <a class="button forward" href="field-guide.html">Open The Field Guide</a>
+        </article>
+      </div>
+      <section class="review-notes" id="review-notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Review notes</h2>
+        <p>Both directions use the brochure’s cactus-and-mountains logo and a written physician introduction. The landscape, steps, and botanical print are illustrative artwork created for this review. An authorized portrait and filmed introduction can follow when the practice supplies them.</p>
+        <p>Navigation links open short previews of the planned pages. The callback form runs locally with sample details and shows a simulated receipt.</p>
+        <details>
+          <summary>Try a failed request and retry</summary>
+          <p>Use a sample name and phone number. The first valid attempt will show the delivery error. Select <strong>Try again</strong> to view the receipt.</p>
+          <div class="retry-links">
+            <a href="desert-light.html?demo=retry#consultation">Test Desert Light</a>
+            <a href="field-guide.html?demo=retry#consultation">Test The Field Guide</a>
+          </div>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

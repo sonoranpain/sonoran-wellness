@@ -1,0 +1,106 @@
+.desert-light .masthead { background-color: var(--spw-sand); }
+
+.light-hero {
+  background: var(--spw-paper);
+  padding-block: clamp(2.75rem, 4.9vw, 4.5rem) clamp(3.5rem, 5.4vw, 5rem);
+}
+.light-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+.horizon-rule {
+  display: block;
+  width: 3.25rem;
+  height: 2px;
+  margin-bottom: 1.35rem;
+  background: var(--spw-copper);
+}
+.intro-copy h1 { max-width: 15ch; }
+.intro-copy h1 span { display: block; }
+.intro-copy .lead { max-width: 51ch; margin-top: 1.4rem; color: var(--spw-muted); }
+
+/* An adobe-window silhouette with a second, offset copper arch. */
+.light-window {
+  --arch: 50% 50% 0 0 / 45% 45% 0 0;
+  position: relative;
+  margin-inline: .75rem 0;
+  aspect-ratio: 1.015;
+  isolation: isolate;
+}
+.light-window::before {
+  content: "";
+  position: absolute;
+  inset: -.75rem .75rem .8rem -.75rem;
+  border: 1px solid var(--spw-copper);
+  border-radius: var(--arch);
+}
+.light-window img {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--arch);
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.light-feature { background: var(--spw-ink); color: var(--spw-paper); }
+.light-feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+}
+.light-feature h2 { max-width: 26ch; }
+.light-feature-inner > div > p { margin-block: 1.1rem .55rem; color: var(--text-on-ink); }
+.light-feature a { color: var(--link-on-ink); }
+.light-feature a:hover { color: var(--spw-white); }
+.evidence-note { padding-left: clamp(1.5rem, 3vw, 3rem); border-left: 1px solid #796453; }
+.evidence-note h3 { font-size: 1.5rem; }
+.evidence-note p { margin-block: .65rem .2rem; font-size: 1rem; color: var(--text-on-ink); }
+
+.light-care, .light-physician-inner, .light-consultation .consultation-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+}
+.light-care { padding-block: var(--spw-section-gap); }
+.light-care > img { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; }
+.light-care h2 { max-width: 17ch; }
+.section-copy p { color: var(--spw-muted); }
+
+.light-physician { background: var(--spw-white); border-top: 1px solid var(--spw-rule); }
+.light-physician-inner { padding-block: var(--spw-section-gap); }
+.visit-note { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--spw-paper); border-top: 2px solid var(--spw-copper); }
+.visit-note ul { padding-left: 1.1rem; margin-block: .9rem .45rem; }
+.visit-note li { padding-left: .2rem; font-size: 1rem; }
+.visit-note li + li { margin-top: .55rem; }
+.visit-note li::marker { color: var(--spw-terracotta); }
+.light-consultation .consultation-inner { align-items: start; }
+.light-consultation h2 { max-width: 14ch; }
+.light-consultation .consultation-copy { padding-top: .15rem; }
+.light-consultation .consultation-copy > p { max-width: 39ch; }
+
+@media (max-width: 57rem) and (min-width: 48.01rem) {
+  .light-hero-inner { grid-template-columns: 1.1fr .9fr; gap: 2rem; }
+  .light-window { aspect-ratio: .83; }
+}
+@media (max-width: 48rem) {
+  .light-hero-inner, .light-feature-inner, .light-care, .light-physician-inner, .light-consultation .consultation-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .light-hero { padding-block: 2rem 2.8rem; }
+  .intro-copy h1 { max-width: 19ch; }
+  .intro-copy .lead { max-width: 56ch; }
+  .light-window { width: min(calc(100% - .75rem), 31rem); justify-self: center; margin-top: .5rem; aspect-ratio: 1.25; }
+  .light-window img { object-position: 50% 13%; }
+  .light-feature-inner { gap: 1.65rem; }
+  .evidence-note { max-width: 55ch; border-left: 0; border-top: 1px solid #796453; padding: 1.4rem 0 0; }
+  .light-care .section-copy { grid-row: 1; }
+  .light-care > img { max-height: 18rem; }
+  .light-care h2, .light-consultation h2 { max-width: none; }
+}

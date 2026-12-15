@@ -1,0 +1,115 @@
+.field-guide .masthead { border-color: var(--spw-ink); }
+.guide-cover { background: var(--spw-ink); color: var(--spw-paper); }
+.guide-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.42fr);
+  grid-template-areas: "plate introduction";
+  align-items: center;
+  column-gap: clamp(3rem, 7.2vw, 6.8rem);
+  padding-block: clamp(2.75rem, 4.8vw, 4.5rem);
+}
+.guide-intro { grid-area: introduction; }
+.guide-intro h1 { max-width: 21ch; }
+.guide-intro h1 span { white-space: nowrap; }
+.guide-intro .lead { max-width: 49ch; margin-top: 1.5rem; color: var(--text-on-ink); }
+.guide-cover .button { background: var(--spw-sand); color: var(--spw-terracotta-hover); }
+.guide-cover .button:hover { background: var(--spw-white); }
+.guide-cover .text-link { color: var(--link-on-ink); }
+.guide-cover .text-link:hover { color: var(--spw-white); }
+
+/* A natural-history frontispiece on the facing page of the dark cover. */
+.frontispiece {
+  grid-area: plate;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 1.7rem 1.5rem 1rem;
+  border: 1px solid #8a715d;
+}
+.frontispiece::before {
+  content: "";
+  position: absolute;
+  inset: .35rem;
+  border: 1px solid #574d43;
+  pointer-events: none;
+}
+.frontispiece img {
+  width: 100%;
+  height: clamp(18rem, 24vw, 22.75rem);
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+.frontispiece figcaption {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1rem;
+  color: var(--text-on-ink);
+  font: 1.05rem/1.5 var(--spw-font-display);
+}
+.frontispiece figcaption::before, .frontispiece figcaption::after {
+  content: "";
+  width: 1.5rem;
+  border-top: 1px solid #8a715d;
+}
+
+.reading-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, .56fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: clamp(3rem, 7.2vw, 6.8rem);
+  padding-block: var(--spw-section-gap);
+}
+.page-index {
+  position: sticky;
+  top: 2rem;
+  display: grid;
+  max-width: 14.75rem;
+  border-top: 2px solid var(--spw-copper);
+}
+.page-index p { margin-block: 1rem .7rem; font: 1.55rem/1.25 var(--spw-font-display); }
+.page-index a {
+  display: flex;
+  align-items: center;
+  min-height: var(--spw-control-height);
+  border-bottom: 1px solid var(--spw-rule);
+  font-size: 1rem;
+}
+.page-index a[aria-current="location"] { font-weight: 650; }
+.chapter { padding-block: 3rem; border-top: 1px solid var(--spw-rule); }
+.chapter:first-child { padding-top: 0; border-top: 0; }
+.chapter:last-child { padding-bottom: 0; }
+.chapter > p { color: var(--spw-muted); }
+.guide-evidence {
+  margin-block: 1.5rem .5rem;
+  padding: 1.25rem clamp(1.15rem, 3vw, 2rem) .75rem;
+  background: var(--spw-sand);
+}
+.guide-evidence h3 { font-size: 1.45rem; }
+.guide-evidence p { margin-block: .55rem .15rem; font-size: 1rem; }
+
+.guide-consultation { border-block: 1px solid var(--spw-rule); }
+.guide-consultation .consultation-inner { max-width: 47rem; }
+.guide-consultation .consultation-copy { margin-bottom: 1.6rem; }
+.guide-consultation .consultation-copy .location { max-width: none; margin-top: 1rem; }
+.guide-consultation .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 56rem) {
+  .guide-spread { grid-template-columns: minmax(0, .7fr) minmax(0, 1.15fr); gap: 2rem; }
+  .frontispiece { padding-inline: 1rem; }
+  .reading-layout { grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; }
+}
+@media (max-width: 44rem) {
+  .guide-spread { grid-template-columns: 1fr; grid-template-areas: "introduction" "plate"; gap: 1.75rem; padding-block: 2.5rem; }
+  .guide-intro h1 { max-width: 19ch; }
+  .guide-intro h1 span { white-space: normal; }
+  .guide-intro .lead { margin-top: 1.2rem; }
+  .frontispiece { width: min(100%, 25rem); padding: 1.15rem 1rem .75rem; justify-self: center; }
+  .frontispiece img { height: 11.5rem; }
+  .frontispiece figcaption { margin-top: .5rem; }
+  .reading-layout { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.25rem; }
+  .page-index { position: static; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .page-index p { grid-column: 1 / -1; }
+  .chapter { padding-block: 2rem; }
+  .guide-consultation .fields { grid-template-columns: 1fr; }
+}
