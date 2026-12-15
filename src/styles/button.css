@@ -1,0 +1,24 @@
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.site-button:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.site-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
