@@ -82,7 +82,7 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 img, canvas, svg { display: block; max-width: 100%; }
 img { height: auto; }
-button, input, select, summary { font: inherit; color: inherit; }
+button, input, textarea, select, summary { font: inherit; color: inherit; }
 button, summary { cursor: pointer; }
 [hidden] { display: none !important; }
 ::selection { background: #F6C79D; color: var(--spw-ink); }

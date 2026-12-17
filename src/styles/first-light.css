@@ -150,15 +150,16 @@
 form > .note { margin-top: 1rem; }
 .field { margin-top: 1.25rem; }
 .field label { display: block; margin-bottom: .4rem; font-size: 1rem; font-weight: 600; }
-.field :is(input, select) {
+.field :is(input, textarea) {
   width: 100%; min-height: 3.5rem; padding: .5rem 1rem; border: 1px solid var(--spw-field-border); border-radius: var(--spw-radius);
   background: var(--spw-white); font-size: 1.125rem; transition: border-color var(--quick), box-shadow var(--quick);
 }
-.field select { font-size: 1rem; }
+.field textarea { display: block; resize: vertical; }
+.field:has(input[type="email"]), .field-questions { grid-column: 1 / -1; }
 .field .note { margin-top: .4rem; }
-.field :is(input, select):hover { border-color: var(--spw-ink); }
-.field :is(input, select):focus-visible { outline-offset: 1px; box-shadow: none; }
-.field input[aria-invalid="true"] { border: 2px solid var(--spw-terracotta); }
+.field :is(input, textarea):hover { border-color: var(--spw-ink); }
+.field :is(input, textarea):focus-visible { outline-offset: 1px; box-shadow: none; }
+.field :is(input, textarea)[aria-invalid="true"] { border: 2px solid var(--spw-terracotta); }
 .field-error, .failure { margin-top: .4rem; color: var(--spw-terracotta); font-size: 1rem; font-weight: 560; line-height: 1.45; }
 .failure { margin-top: 1.25rem; }
 .request .button { width: 100%; min-height: 3.5rem; margin-top: 1.5rem; }

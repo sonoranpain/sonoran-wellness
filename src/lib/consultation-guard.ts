@@ -43,9 +43,8 @@ export async function guardedDelivery(contact: Contact, id: string, send: () => 
   const salt = process.env.UPSTASH_REDIS_REST_TOKEN || processSalt;
   const digest = (value: string) => createHmac("sha256", salt).update(value).digest("hex");
   const phone = contact.phone.replace(/\D/g, "");
-  const preferences = contact.callbackDay || contact.callbackTime
-    ? [contact.callbackDay, contact.callbackTime] : [];
-  const fingerprint = digest(JSON.stringify([contact.fullName, phone, ...preferences]));
+  const details = contact.email || contact.questions ? [{ email: contact.email, questions: contact.questions }] : [];
+  const fingerprint = digest(JSON.stringify([contact.fullName, phone, ...details]));
   const prefix = "sonoran:callback:";
   const key = prefix + "request:" + id;
   const pending = "pending:" + fingerprint;

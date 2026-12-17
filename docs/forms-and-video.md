@@ -2,7 +2,7 @@
 
 ## One request flow
 
-Use a **phone callback** as the proposed first contact. Ask for a name and phone number, and let patients optionally share a preferred day and time for the call. The practice explains fees and availability before a patient decides to book. Confirm the receiving team and callback workflow before making a live form.
+Use a **phone callback** as the proposed first contact. Ask for a name and phone number, and let patients optionally share their email address and questions about the visit. The practice explains fees and availability before a patient decides to book. Confirm the receiving team and callback workflow before making a live form.
 
 | Placement | Entry point | Form position |
 | --- | --- | --- |
@@ -21,13 +21,12 @@ Use a **phone callback** as the proposed first contact. Ask for a name and phone
 | Introduction | Leave your name and phone number. Our team will call to discuss appointment options and the fee for a private-pay visit. |
 | Name label | Full name |
 | Phone label | Phone number |
-| Field note | Full name and phone number are required. |
-| Callback day label | Preferred callback day (optional) |
-| Callback day choices | No preference, Monday, Tuesday, Wednesday, Thursday, Friday |
-| Callback time label | Preferred callback time (optional) |
-| Callback time choices | No preference, Morning, Afternoon |
-| Callback time note | Phoenix local time |
-| Purpose line | By submitting, you’re asking Sonoran Pain and Wellness to call you about this request. Please save medical details for your visit. |
+| Field note | Full name and phone number are required. Email and questions are optional. |
+| Email label | Email |
+| Questions label | Do you have any questions? |
+| Questions note | You can ask about scheduling, fees, or what to bring. Please save medical details for your visit. |
+| Invalid email | Enter a valid email address or leave this field blank. |
+| Purpose line | By submitting, you’re asking Sonoran Pain and Wellness to call you about this request. |
 | Text link | Privacy |
 | Submit | Request a consultation |
 | Sending | Sending your request… |
@@ -39,9 +38,9 @@ Use a **phone callback** as the proposed first contact. Ask for a name and phone
 | Delivery error | We couldn’t send your request. Your entries are still here. Please try again. |
 | Retry | Try again |
 
-Use persistent labels above the inputs and the appropriate name and telephone autocomplete attributes. Accept familiar phone formatting. Link field errors to their inputs, focus the first invalid field, and announce the result to assistive technology. Preserve values on a failed attempt and prevent duplicate sends while pending. Show the receipt only after the intake destination accepts the request. On the dedicated page, its H1 and introduction replace the repeated form heading and introduction.
+Use persistent labels above the inputs and the appropriate name, telephone, and email autocomplete attributes. Accept familiar phone formatting. Link field errors to their inputs, focus the first invalid field, and announce the result to assistive technology. Preserve values on a failed attempt and prevent duplicate sends while pending. Show the receipt only after the intake destination accepts the request. On the dedicated page, its H1 and introduction replace the repeated form heading and introduction.
 
-The patient supplies scheduling contact details only. Use a link to the practice-approved privacy notice. Limit analytics to approved aggregate reporting. Keep names, phone numbers, and health-related details out of analytics and URLs. If measuring conversions, count an accepted request once. Distinguish it from a subsequently confirmed visit.
+The patient can supply contact details and a question of up to 1,000 characters about the visit. Use a link to the practice-approved privacy notice. Limit analytics to approved aggregate reporting. Keep all form entries out of analytics and URLs. If measuring conversions, count an accepted request once. Distinguish it from a subsequently confirmed visit.
 
 ## Video briefs
 

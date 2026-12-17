@@ -1,5 +1,5 @@
 import "server-only";
-import { callbackPreferenceLabel, type Contact, type DeliveryResult } from "@/lib/consultation";
+import type { Contact, DeliveryResult } from "@/lib/consultation";
 import type { intakeTransport } from "@/lib/intake-config";
 import { en } from "@/i18n/en";
 
@@ -17,14 +17,12 @@ export async function deliverCallback(transport: Transport, contact: Contact, re
       });
       return response.ok ? "received" : "failed";
     }
-    const day = callbackPreferenceLabel("callbackDay", contact.callbackDay);
-    const time = callbackPreferenceLabel("callbackTime", contact.callbackTime);
     const content = [
       `Full name: ${contact.fullName}`,
       `Phone number: ${contact.phone}`,
-      ...(day ? [`Preferred callback day: ${day}`] : []),
-      ...(time ? [`Preferred callback time: ${time} (Phoenix local time)`] : []),
       `Request reference: ${requestId}`,
+      ...(contact.email ? [`Email: ${contact.email}`] : []),
+      ...(contact.questions ? ["", "Questions:", contact.questions] : []),
     ].join("\n");
     const response = await fetch("https://api.smtp.com/v4/messages", {
       ...options,

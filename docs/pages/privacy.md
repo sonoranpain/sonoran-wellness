@@ -14,7 +14,7 @@ Link this page from the footer and each consultation form, with the text **Priva
 
 **H1** Privacy
 
-The consultation form asks for your name and phone number and lets you share when you prefer to receive a call about scheduling. Please save medical details and records for your visit.
+The consultation form asks for your name and phone number so the practice can call you about scheduling. You can also include your email address and any questions about the visit. Please save medical details and records for your visit.
 
 **H2** Practice privacy notice
 
