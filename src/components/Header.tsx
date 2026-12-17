@@ -16,8 +16,19 @@ export function Header({ currentPath, compact = false }: { currentPath: string; 
         <Brand header />
         <nav className="desktop-nav" aria-label="Main navigation">{navigation}{consult}</nav>
         <details className="mobile-menu">
-          <summary>{en.menu}</summary>
-          <nav aria-label="Mobile navigation">{consult}{navigation}</nav>
+          <summary>
+            <span className="menu-icon" aria-hidden="true" />
+            <span className="menu-label">{en.menu}</span>
+            <span className="menu-close-label">{en.closeMenu}</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <Button href="/request-a-consultation" className="menu-consult" aria-label={en.consult}
+              aria-current={currentPath === "/request-a-consultation" ? "page" : undefined}>
+              <span className="menu-place">{en.location}</span>
+              <span className="menu-consult-label">{en.consult}</span>
+            </Button>
+            <div className="menu-pages">{navigation}</div>
+          </nav>
         </details>
       </header>
     </>

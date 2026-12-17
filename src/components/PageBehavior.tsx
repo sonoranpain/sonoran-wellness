@@ -7,6 +7,10 @@ import { en } from "@/i18n/en";
 function navigation(root: HTMLElement, service: boolean, signal: AbortSignal) {
   const header = root.querySelector<HTMLElement>(".site-header")!;
   const menu = header.querySelector("details")!;
+  menu.addEventListener("focusout", event => {
+    if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+  }, { signal });
+  window.matchMedia("(max-width: 70rem)").addEventListener("change", () => { menu.open = false; }, { signal });
   document.addEventListener("click", event => {
     if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
   }, { signal });

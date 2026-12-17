@@ -9,6 +9,7 @@ export const en = {
   homeLabel: "Sonoran Pain and Wellness home",
   homeLink: { href: "/", label: "Home" },
   menu: "Menu",
+  closeMenu: "Close",
   location: "North Phoenix, Arizona",
   consult: "Request a consultation",
   pause: "Pause motion",
