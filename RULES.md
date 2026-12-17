@@ -26,7 +26,6 @@ These practice facts come from the project brief and the [client’s SEO draft](
 
 | Item | How the design proceeds meanwhile |
 | --- | --- |
-| Matching cactus-and-mountains artwork on a transparent background | Use the exact brochure detail in internal design reviews. The supplied red Illustrator mark is a separate identity. |
 | Dr. Gupta’s authorized portrait, approved bio, and original video files | Show the text bio, reading guides, and consultation link. Introduce playback controls when a real recording, captions, and transcript are available. |
 | Contact destination, scheduling workflow, fee details, street address, phone, and hours | Use the supplied North Phoenix and private-pay wording. Use the form specimen for design and connect live requests to the confirmed intake destination. Add contact details as supplied. |
 | Practice privacy notice and actual data-handling details | Reserve the footer and form privacy links. Use practice-approved text before accepting submissions. Keep patients’ medical histories, records, and file uploads out of the callback form. |

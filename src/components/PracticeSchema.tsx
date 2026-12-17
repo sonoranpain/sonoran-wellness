@@ -9,7 +9,7 @@ export function PracticeSchema({ physician = false }: { physician?: boolean }) {
   }] : [
     { "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"), name: en.siteName, publisher: { "@id": practice } },
     { "@type": "Organization", "@id": practice, name: en.siteName, url: absoluteUrl("/"),
-      logo: absoluteUrl("/images/sonoran-lockup.webp"), areaServed: ["North Phoenix, Arizona", "Scottsdale, Arizona"] },
+      logo: absoluteUrl("/images/sonoran-logo.webp"), areaServed: ["North Phoenix, Arizona", "Scottsdale, Arizona"] },
   ];
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c") }} />;
 }

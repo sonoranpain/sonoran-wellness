@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { requestCallback } from "@/app/consultation-action";
 import { Button } from "@/components/Button";
 import { en } from "@/i18n/en";
-import { type DeliveryResult, validateContact } from "@/lib/consultation";
+import { callbackPreferenceFields, type DeliveryResult, validateContact } from "@/lib/consultation";
 
 // Server-rendered controls become interactive once the submit handler is available.
 const subscribe = () => () => {};
@@ -27,7 +27,13 @@ export function Consultation({ available, service = false, dedicated = false }: 
     const form = event.currentTarget;
     const name = form.elements.namedItem("fullName") as HTMLInputElement;
     const phone = form.elements.namedItem("phone") as HTMLInputElement;
-    const contact = { fullName: name.value.trim(), phone: phone.value.trim() };
+    const formData = new FormData(form);
+    const contact = {
+      fullName: name.value.trim(),
+      phone: phone.value.trim(),
+      callbackDay: String(formData.get("callbackDay") ?? ""),
+      callbackTime: String(formData.get("callbackTime") ?? ""),
+    };
     const issues = validateContact(contact);
     setErrors(issues);
     if (issues.fullName || issues.phone) {
@@ -72,6 +78,20 @@ export function Consultation({ available, service = false, dedicated = false }: 
                   aria-describedby={errors[key] ? `${key}-error` : undefined}
                   onChange={() => { requestId.current = ""; if (errors[key]) setErrors(previous => ({ ...previous, [key]: "" })); }} />
                 {errors[key] && <p id={`${key}-error`} className="field-error">{errors[key]}</p>}
+              </div>
+            ))}
+            {callbackPreferenceFields.map(key => (
+              <div className="field" key={key}>
+                <label htmlFor={key}>{copy.callbackPreferences[key].label}</label>
+                <select id={key} name={key} disabled={locked}
+                  aria-describedby={key === "callbackTime" ? "callback-time-zone" : undefined}
+                  onChange={() => { requestId.current = ""; }}>
+                  <option value="">{copy.noPreference}</option>
+                  {copy.callbackPreferences[key].options.map(({ value, label }) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+                {key === "callbackTime" && <p className="note" id="callback-time-zone">{copy.callbackTimeZone}</p>}
               </div>
             ))}
             {status === "failed" && <p role="alert" className="failure">{copy.failure}</p>}

@@ -1,19 +1,19 @@
 # Sonoran Pain and Wellness brand and style kit
 
-Use the **cactus-and-mountains brochure identity** for the proposed website. A patient should see the name of the practice, understand that a physician will discuss their options, and know how to request that conversation. [Visual style kit](brand/style-kit.html) · [Reusable CSS tokens](brand/tokens.css)
+Use the **supplied Illustrator logo** for the website. A patient should see the name of the practice, understand that a physician will discuss their options, and know how to request that conversation. [Visual style kit](brand/style-kit.html) · [Reusable CSS tokens](brand/tokens.css)
 
 ## Logo and artwork
 
 | Supplied asset | What it contains | Design use |
 | --- | --- | --- |
-| [Vitality Reclaimed Regenerative Care, panel 1](Vitality%20Reclaimed%20Regenerative%20Care-1.png) | A copper mountain ridge and tall cactus over a dark serif SONORAN wordmark, with PAIN AND WELLNESS in spaced capitals. | **Selected visual reference.** Use the top-left lockup for internal layouts. The style kit shows this exact image detail. |
+| [Vitality Reclaimed Regenerative Care, panel 1](Vitality%20Reclaimed%20Regenerative%20Care-1.png) | A copper mountain ridge and tall cactus over a dark serif SONORAN wordmark, with PAIN AND WELLNESS in spaced capitals. | Reference for desert imagery and the website palette. |
 | [Sonoran Regenerative Wellness, panel 2](Sonoran%20Regenerative%20Wellness%20Brochure-2.png) | A related cactus lockup, warmer sunset imagery, and the Recover, Rebuild, and Rise names. The illustrated ridge and lettering differ slightly from panel 1. | Secondary reference for photography, cream surfaces, and campaign language. Use one consistent lockup across the website. |
-| [Supplied Illustrator logo](Sonoran%20Pain%20Wellness%20Logo%20%281%29.ai) | A horizontal red/coral gradient, abstract cross-like mark, vertical divider, and black SONORAN PAIN & WELLNESS wordmark. Its vector gradient includes red `#ED1C24` and black. | Retain as a distinct client source. The selected brochure mark needs its own web master. |
+| [Supplied Illustrator logo](Sonoran%20Pain%20Wellness%20Logo%20%281%29.ai) | A horizontal red/coral gradient, abstract cross-like mark, vertical divider, and black SONORAN PAIN & WELLNESS wordmark. Its vector gradient includes red `#ED1C24` and black. | Use the [transparent web export](../public/images/sonoran-logo.webp) for the header and footer. |
 | [Client SEO content](Sonoran_Pain_and_Wellness_SEO_Content.docx) | Physician-led care, North Phoenix service area, private pay, care pathways, and patient questions. | Source for practice facts and patient vocabulary. |
 
-**Placement.** Keep the cactus, ridge, wordmark, and descriptor together in their original proportions. Use a quiet, light ground. Leave at least the cap height of the PAIN AND WELLNESS line clear on each side. Start near 196 CSS px wide in a desktop header and 168px on mobile. Check the descriptor at actual size. Move adjacent navigation into the menu before reducing the lockup further.
+**Placement.** Keep the symbol, divider, and wordmark together in their original proportions. Use a quiet, light ground. Leave at least the cap height of the PAIN & WELLNESS line clear on each side. Start near 196 CSS px wide in a desktop header and 168px on mobile. Check the descriptor at actual size. Move adjacent navigation into the menu before reducing the lockup further.
 
-**Asset handoff.** Both brochures are 1536 × 1024 raster panels. Their lockups sit on textured grounds. The preview windows the first panel at its native ratio. Request the matching transparent vector or high-resolution export for the live header. Preserve its lettering and gradients. Use the accessible home-link name **Sonoran Pain and Wellness home**.
+**Asset handoff.** Keep the Illustrator master in the project docs. The transparent WebP preserves the source lettering and gradient. Use the symbol on its own for the favicon. Use the accessible home-link name **Sonoran Pain and Wellness home**.
 
 ## Color specifications
 

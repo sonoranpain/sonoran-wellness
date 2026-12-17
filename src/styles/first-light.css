@@ -32,7 +32,7 @@
 .led-by:hover { color: var(--spw-white); }
 .led-by:hover > span:last-child { background-size: 100% 1px; }
 .face { position: relative; flex: none; width: 3.5rem; height: 3.5rem; overflow: hidden; border-radius: 50%; background: url("/images/portrait-desert.webp") center / cover, #FBE3CB; box-shadow: 0 0 0 2px rgb(255 255 255 / 85%); }
-.face img { position: absolute; top: -2%; left: -49%; width: 196%; max-width: none; }
+.face img { position: absolute; top: 0; left: 50%; width: 150%; max-width: none; translate: -50% 0; }
 
 .pause {
   position: absolute; z-index: 1; right: calc(var(--inset) + 1.25rem); bottom: calc(var(--inset) + 1.25rem);
@@ -150,12 +150,14 @@
 form > .note { margin-top: 1rem; }
 .field { margin-top: 1.25rem; }
 .field label { display: block; margin-bottom: .4rem; font-size: 1rem; font-weight: 600; }
-.field input {
+.field :is(input, select) {
   width: 100%; min-height: 3.5rem; padding: .5rem 1rem; border: 1px solid var(--spw-field-border); border-radius: var(--spw-radius);
   background: var(--spw-white); font-size: 1.125rem; transition: border-color var(--quick), box-shadow var(--quick);
 }
-.field input:hover { border-color: var(--spw-ink); }
-.field input:focus-visible { outline-offset: 1px; box-shadow: none; }
+.field select { font-size: 1rem; }
+.field .note { margin-top: .4rem; }
+.field :is(input, select):hover { border-color: var(--spw-ink); }
+.field :is(input, select):focus-visible { outline-offset: 1px; box-shadow: none; }
 .field input[aria-invalid="true"] { border: 2px solid var(--spw-terracotta); }
 .field-error, .failure { margin-top: .4rem; color: var(--spw-terracotta); font-size: 1rem; font-weight: 560; line-height: 1.45; }
 .failure { margin-top: 1.25rem; }

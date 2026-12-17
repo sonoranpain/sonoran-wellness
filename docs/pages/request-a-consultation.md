@@ -8,7 +8,7 @@
 
 ## Design direction
 
-Start with one heading and a short introduction. Put the two-field form next, fully visible in the natural mobile reading order. A side panel on wide screens can carry the physician’s name, service area, and what happens next. Put the same panel below the form on a phone.
+Start with one heading and a short introduction. Put the callback form next in the natural mobile reading order. A side panel on wide screens can carry the physician’s name, service area, and what happens next. Put the same panel below the form on a phone.
 
 ## Hero and form
 
@@ -16,7 +16,7 @@ Start with one heading and a short introduction. Put the two-field form next, fu
 
 Leave your name and phone number. The Sonoran Pain and Wellness team will call to discuss availability and the fee for a private-pay consultation with Dr. Ruchir Gupta in North Phoenix.
 
-**Form placement** Give the form the ID `consultation`. Use the two labels, purpose line, Privacy link, and **Request a consultation** submit button from the shared specification. This introduction serves as the form introduction. [Field labels, validation, and receipt](../forms-and-video.md#exact-form-copy)
+**Form placement** Give the form the ID `consultation`. Use the labels, purpose line, Privacy link, and **Request a consultation** submit button from the shared specification. This introduction serves as the form introduction. [Field labels, validation, and receipt](../forms-and-video.md#exact-form-copy)
 
 ## After you submit
 

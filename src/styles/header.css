@@ -65,6 +65,7 @@
   display: flex; align-items: center; min-height: 3rem; padding-inline: .5rem;
   color: var(--spw-ink); font-weight: 520; text-decoration: none;
 }
+.mobile-menu nav a[aria-current="page"]:not(.button) { text-decoration: underline; text-underline-offset: .3em; }
 .mobile-menu nav .button { margin-bottom: .5rem; }
 .is-bar .mobile-menu { margin: 0 1rem 0 0; }
 .is-bar .mobile-menu summary { background: var(--spw-sand); }

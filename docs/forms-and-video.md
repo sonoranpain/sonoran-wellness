@@ -2,7 +2,7 @@
 
 ## One request flow
 
-Use a **phone callback** as the proposed first contact. It asks for two pieces of information and lets the practice explain fees and availability before a patient decides to book. Confirm the receiving team and callback workflow before making a live form.
+Use a **phone callback** as the proposed first contact. Ask for a name and phone number, and let patients optionally share a preferred day and time for the call. The practice explains fees and availability before a patient decides to book. Confirm the receiving team and callback workflow before making a live form.
 
 | Placement | Entry point | Form position |
 | --- | --- | --- |
@@ -21,7 +21,12 @@ Use a **phone callback** as the proposed first contact. It asks for two pieces o
 | Introduction | Leave your name and phone number. Our team will call to discuss appointment options and the fee for a private-pay visit. |
 | Name label | Full name |
 | Phone label | Phone number |
-| Field note | Both fields are required. |
+| Field note | Full name and phone number are required. |
+| Callback day label | Preferred callback day (optional) |
+| Callback day choices | No preference, Monday, Tuesday, Wednesday, Thursday, Friday |
+| Callback time label | Preferred callback time (optional) |
+| Callback time choices | No preference, Morning, Afternoon |
+| Callback time note | Phoenix local time |
 | Purpose line | By submitting, you’re asking Sonoran Pain and Wellness to call you about this request. Please save medical details for your visit. |
 | Text link | Privacy |
 | Submit | Request a consultation |

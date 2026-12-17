@@ -5,7 +5,7 @@ This repository contains the public website for a physician-directed, private-pa
 ## Start a design or content task
 
 1. Find the route, its purpose, and its copy brief in the [sitemap](docs/sitemap.md). Each brief supplies the section order, words to display, and CTA destination.
-2. Use the [brand guidelines](docs/brand-guidelines.md), [visual kit](docs/brand/style-kit.html), and [CSS tokens](docs/brand/tokens.css). The selected cactus-and-mountains identity appears in the brochure. Use the logo guidance when placing it.
+2. Use the [brand guidelines](docs/brand-guidelines.md), [visual kit](docs/brand/style-kit.html), and [CSS tokens](docs/brand/tokens.css). Follow the logo guidance for the supplied Illustrator lockup.
 3. Follow the [website rules](RULES.md) for medical language, practice facts, and use of assets. The [forms and video brief](docs/forms-and-video.md) owns shared field labels, states, and proposed scripts.
 
 ## Implementing a route

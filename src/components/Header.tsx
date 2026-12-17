@@ -3,7 +3,7 @@ import { Button } from "@/components/Button";
 import { en } from "@/i18n/en";
 
 export function Header({ currentPath, compact = false }: { currentPath: string; compact?: boolean }) {
-  const navigation = en.nav.map(({ href, label }) => (
+  const navigation = [en.homeLink, ...en.nav].map(({ href, label }) => (
     <a key={href} href={href} aria-current={href === currentPath ? "page" : undefined}>
       {label}
     </a>

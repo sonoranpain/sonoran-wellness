@@ -1,5 +1,5 @@
 import "server-only";
-import type { Contact, DeliveryResult } from "@/lib/consultation";
+import { callbackPreferenceLabel, type Contact, type DeliveryResult } from "@/lib/consultation";
 import type { intakeTransport } from "@/lib/intake-config";
 import { en } from "@/i18n/en";
 
@@ -17,6 +17,15 @@ export async function deliverCallback(transport: Transport, contact: Contact, re
       });
       return response.ok ? "received" : "failed";
     }
+    const day = callbackPreferenceLabel("callbackDay", contact.callbackDay);
+    const time = callbackPreferenceLabel("callbackTime", contact.callbackTime);
+    const content = [
+      `Full name: ${contact.fullName}`,
+      `Phone number: ${contact.phone}`,
+      ...(day ? [`Preferred callback day: ${day}`] : []),
+      ...(time ? [`Preferred callback time: ${time} (Phoenix local time)`] : []),
+      `Request reference: ${requestId}`,
+    ].join("\n");
     const response = await fetch("https://api.smtp.com/v4/messages", {
       ...options,
       headers: { "Content-Type": "application/json", Accept: "application/json", "X-SMTPCOM-API": transport.key },
@@ -25,8 +34,7 @@ export async function deliverCallback(transport: Transport, contact: Contact, re
         recipients: { to: [{ address: transport.to }] },
         originator: { from: { name: en.siteName, address: transport.from } },
         subject: "Consultation callback request",
-        body: { parts: [{ type: "text/plain", charset: "UTF-8",
-          content: `Full name: ${contact.fullName}\nPhone number: ${contact.phone}\nRequest reference: ${requestId}` }] },
+        body: { parts: [{ type: "text/plain", charset: "UTF-8", content }] },
       }),
       signal: AbortSignal.timeout(15000),
     });

@@ -62,15 +62,18 @@ test("validates contact fields and rejects invalid requests before delivery", as
   assert.ok(validateContact({ ...valid, phone: "123" }).phone);
   assert.equal(await requestCallback({ ...valid, fullName: " " }, randomUUID()), "failed");
   assert.equal(await requestCallback({ ...valid, phone: "abc" }, randomUUID()), "failed");
+  assert.equal(await requestCallback({ ...valid, callbackDay: "sunday" }, randomUUID()), "failed");
+  assert.equal(await requestCallback({ ...valid, callbackTime: "night" }, randomUUID()), "failed");
   assert.equal(await requestCallback(valid, "invalid"), "failed");
   assert.equal(deliveries.length, 0);
 });
 
-test("sends one staff notification and reuses the accepted receipt", async () => {
-  const person = contact(), id = randomUUID();
+test("sends callback preferences in one staff notification and reuses the accepted receipt", async () => {
+  const person = { ...contact(), callbackDay: "wednesday", callbackTime: "afternoon" }, id = randomUUID();
   assert.equal(await requestCallback(person, id), "received");
   assert.equal(await requestCallback(person, id), "received");
   assert.equal(await requestCallback({ ...person, fullName: "Different" }, id), "failed");
+  assert.equal(await requestCallback({ ...person, callbackDay: "thursday" }, id), "failed");
   assert.equal(deliveries.length, 1);
   const { url, options } = deliveries[0], payload = JSON.parse(options.body);
   assert.equal(url, "https://api.smtp.com/v4/messages");
@@ -78,6 +81,8 @@ test("sends one staff notification and reuses the accepted receipt", async () =>
   assert.deepEqual(payload.recipients.to, [{ address: "intake@example.invalid" }]);
   assert.equal(payload.originator.from.address, "sender@example.invalid");
   assert.ok(payload.body.parts[0].content.includes(person.phone));
+  assert.ok(payload.body.parts[0].content.includes("Preferred callback day: Wednesday"));
+  assert.ok(payload.body.parts[0].content.includes("Preferred callback time: Afternoon (Phoenix local time)"));
   assert.ok(payload.body.parts[0].content.includes(id));
   assert.ok(!payload.subject.includes(person.fullName));
 });
@@ -136,6 +141,9 @@ test("keeps the existing HTTPS receiver contract and retries with one key", asyn
     assert.equal(options.headers["Idempotency-Key"], id);
     assert.deepEqual(JSON.parse(options.body), person);
   }
+  const withPreferences = { ...person, callbackDay: "monday", callbackTime: "morning" };
+  assert.equal(await requestCallback(withPreferences, randomUUID()), "received");
+  assert.deepEqual(JSON.parse(deliveries[2].options.body), withPreferences);
 });
 
 test("shares reservations by request ID and keeps contact details out of shared state", async () => {

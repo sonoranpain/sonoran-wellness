@@ -28,9 +28,9 @@
     .identity-copy { padding: clamp(1.5rem, 4vw, 3.5rem); max-width: 50ch; }
     .identity-copy p { margin-block: 1rem; }
     .logo-panel { min-height: 260px; display: grid; place-items: center; background: var(--spw-sand); padding: var(--spw-space-5); }
-    .logo-window { width: min(100%, 360px); aspect-ratio: 360 / 184; overflow: hidden; position: relative; }
+    .logo-window { width: min(100%, 360px); }
     /* Original panel at (40, 6), with a 360 x 184 reference window. */
-    .logo-window img { position: absolute; width: 426.666667%; max-width: none; height: auto; left: -11.111111%; top: -3.26087%; }
+    .logo-window img { display: block; width: 100%; height: auto; }
     .block { margin-top: var(--spw-section-gap); }
     .section-heading { margin-bottom: var(--spw-space-4); }
     .palette { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--spw-space-3); padding: 0; }
@@ -83,13 +83,13 @@
     <section class="identity" id="identity" aria-labelledby="identity-title">
       <div class="logo-panel">
         <div class="logo-window">
-          <img src="../Vitality%20Reclaimed%20Regenerative%20Care-1.png" alt="Sonoran Pain and Wellness brochure lockup with a cactus and mountain ridge">
+          <img src="../../public/images/sonoran-logo.webp" alt="Sonoran Pain and Wellness logo" width="1022" height="324">
         </div>
       </div>
       <div class="identity-copy">
-        <h2 id="identity-title">Cactus and mountains</h2>
-        <p>The copper ridge, dark cactus, and spaced descriptor come from the first brochure panel. Keep the three parts together on a light ground.</p>
-        <a href="../Vitality%20Reclaimed%20Regenerative%20Care-1.png">View the original panel</a>
+        <h2 id="identity-title">Practice logo</h2>
+        <p>Keep the red symbol, divider, and wordmark together on a light ground.</p>
+        <a href="../Sonoran%20Pain%20Wellness%20Logo%20%281%29.ai">View the Illustrator source</a>
       </div>
     </section>
     <section class="block" id="palette" aria-labelledby="palette-title">

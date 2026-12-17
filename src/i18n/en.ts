@@ -7,6 +7,7 @@ export const en = {
   transcript: "Read the transcript",
   skipToContent: "Skip to content",
   homeLabel: "Sonoran Pain and Wellness home",
+  homeLink: { href: "/", label: "Home" },
   menu: "Menu",
   location: "North Phoenix, Arizona",
   consult: "Request a consultation",
@@ -243,7 +244,7 @@ export const en = {
   privacyPage: {
     title: "Privacy",
     description: "Read the Sonoran Pain and Wellness privacy notice and learn how to ask about the contact information you share when requesting a consultation.",
-    intro: "The consultation form asks for your name and phone number so the practice can contact you about scheduling. Please save medical details and records for your visit.",
+    intro: "The consultation form asks for your name and phone number and lets you share when you prefer to receive a call about scheduling. Please save medical details and records for your visit.",
     heading: "Practice privacy notice",
     pending: "The practice will publish its privacy notice here before online consultation requests open.",
     read: "Read the practice’s privacy notice",
@@ -253,9 +254,30 @@ export const en = {
   form: {
     location: "North Phoenix, serving Scottsdale and nearby communities.",
     intro: "Leave your name and phone number. Our team will call to discuss appointment options and the fee for a private-pay visit.",
-    required: "Both fields are required.",
+    required: "Full name and phone number are required.",
     name: "Full name",
     phone: "Phone number",
+    callbackPreferences: {
+      callbackDay: {
+        label: "Preferred callback day (optional)",
+        options: [
+          { value: "monday", label: "Monday" },
+          { value: "tuesday", label: "Tuesday" },
+          { value: "wednesday", label: "Wednesday" },
+          { value: "thursday", label: "Thursday" },
+          { value: "friday", label: "Friday" },
+        ],
+      },
+      callbackTime: {
+        label: "Preferred callback time (optional)",
+        options: [
+          { value: "morning", label: "Morning" },
+          { value: "afternoon", label: "Afternoon" },
+        ],
+      },
+    },
+    noPreference: "No preference",
+    callbackTimeZone: "Phoenix local time",
     failure: "We couldn’t send your request. Your entries are still here. Please try again.",
     uncertain: "We couldn’t confirm whether your request was received. Please allow time for a callback before sending another request.",
     limited: "Too many requests. Please wait 15 minutes before trying again.",

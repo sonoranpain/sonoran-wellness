@@ -16,7 +16,7 @@ Design six patient pages and one footer utility. The shortest path is **Home →
 
 ## Navigation and page behavior
 
-- The logo links to Home. Desktop navigation reads **Stem Cell Therapy**, **Regenerative Medicine**, **Dr. Gupta**, **Patient Guide**, then the primary button **Request a consultation**. The header button goes to `/request-a-consultation`. At narrow widths, keep the logo and a labeled Menu button above the page. Put the consultation link first in the expanded menu.
+- The logo links to Home. Desktop navigation reads **Home**, **Stem Cell Therapy**, **Regenerative Medicine**, **Dr. Gupta**, **Patient Guide**, then the primary button **Request a consultation**. The header button goes to `/request-a-consultation`. At narrow widths, keep the logo and a labeled Menu button above the page. Put the consultation link first in the expanded menu, followed by Home and the other page links.
 - In the body of Home and both service pages, **Request a consultation** links to `#consultation` on that page. Render the same callback form once per page. The consultation page opens with the form. Show success inline so the visitor keeps their reading position.
 - Footer links repeat the two care pages, the physician, the patient guide, the consultation page, and Privacy. Identify the practice as **North Phoenix, Arizona**. The guide answers Scottsdale service-area questions.
 - A visitor who wants to learn can follow **Stem Cell Therapy → Patient Guide → Consultation**. A visitor choosing a provider can follow **Home → Dr. Gupta → Consultation**. Videos have text equivalents so either path works before filming.
