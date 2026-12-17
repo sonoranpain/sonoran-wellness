@@ -1,0 +1,152 @@
+/* Service page template. Loads after home.css, which holds the type, buttons, form, and footer.
+   The dark frame and logo cut-out come from the homepage. Below it the page is quiet on purpose:
+   nothing is pinned and nothing reveals on scroll. The one movement is the scene in the opening.
+
+     .intro         headline and introduction, over the service's own moving scene
+     .page-bar      the service name and its sections, fixed to the top while reading
+     .facts         a heading over two columns
+     .panel         the dark panel: Dr. Gupta's face and a heading beside a short list
+     .plain         a heading beside running text
+     .consultation  the shared form, on plain sand */
+
+.service { --bar: 4.5rem; --side: calc(var(--edge) + var(--inset)); --band: clamp(4.5rem, 8.5vw, 8rem); }
+.service h1 { font-size: clamp(2.3rem, min(1rem + 3.7vw, 9.4svh), 5.25rem); line-height: 1.02; max-width: 8.3em; }
+.service h2 { font-size: clamp(2rem, 1.4rem + 2.3vw, 3.5rem); line-height: 1.06; }
+.service :is(.facts, .panel, .plain, .consultation) { scroll-margin-top: var(--bar); }
+
+/* ---------- Header: the homepage's, resting on the opening. It scrolls away with it. ---------- */
+
+.service .site-header { position: absolute; }
+.service .desktop-nav [aria-current], .service .site-footer nav [aria-current] { background-size: 100% 1px; }
+.service .site-footer nav [aria-current] { justify-self: start; }
+.service :is(.desktop-nav > *, .mobile-menu) { animation: none; }
+
+/* ---------- Opening ---------- */
+
+.intro {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch;
+  min-height: clamp(36rem, 100svh - var(--inset) * 2 - var(--bar), 64rem);
+  margin: var(--inset); padding: 9.75rem var(--edge) clamp(2rem, 5svh, 3.25rem);
+  border-radius: var(--round); background: radial-gradient(38rem 34rem at 64% 48%, #3A1509, transparent) #171818; color: var(--spw-white);
+}
+.intro > canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.intro:is(.is-live, .is-drawn) > canvas { opacity: 1; }
+.intro::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 8rem; background: linear-gradient(rgb(16 17 17 / 88%), rgb(16 17 17 / 70%) 45%, transparent); }
+.scene-slot { position: absolute; z-index: -1; inset: 0 auto 0 46%; width: 48%; pointer-events: none; }
+/* Keeps the words on solid ground whatever passes behind them. */
+.intro::after { content: ""; position: absolute; z-index: -1; inset: 0 40% 0 0; background: linear-gradient(90deg, rgb(23 24 24 / 92%) 45%, transparent); }
+.intro:not(.is-live, .is-drawn) { background: #171818 url("divide.webp") 62% center / cover; }
+
+.intro-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; max-width: 46rem; }
+.intro-copy p { max-width: 33rem; font-size: var(--lead); line-height: 1.5; }
+.service .actions { margin-top: 1.75rem; gap: .5rem 1.75rem; }
+.intro .text-link { color: var(--spw-white); }
+.intro .text-link:hover { color: var(--amber); }
+.intro :focus-visible { outline-color: var(--spw-white); box-shadow: 0 0 0 6px var(--spw-ink); }
+.text-link.is-down::after { transform: rotate(90deg); }
+.text-link.is-down:hover::after { transform: translateY(.25rem) rotate(90deg); }
+
+.intro .pause { right: var(--edge); bottom: clamp(2rem, 5svh, 3.25rem); }
+.is-live .pause { display: inline-flex; }
+
+/* ---------- The bar that says where you are ---------- */
+
+.page-bar {
+  position: sticky; z-index: 15; top: 0;
+  display: flex; align-items: center; gap: 1rem clamp(1.5rem, 3vw, 3rem); min-height: var(--bar); padding-inline: var(--side);
+  background: var(--spw-paper); border-bottom: 1px solid var(--spw-rule);
+}
+.page-bar a:not(.button) { display: inline-flex; align-items: center; min-height: 3rem; color: var(--spw-muted); font-size: 1rem; font-weight: 520; text-decoration: none; white-space: nowrap; }
+.page-bar a:not(.button):hover { color: var(--spw-terracotta); }
+.page-bar a.page-name:not(.button) { color: var(--spw-ink); font-size: 1.125rem; font-weight: 620; font-stretch: 108%; letter-spacing: -.012em; }
+.page-bar nav { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+.page-bar nav a { position: relative; }
+.page-bar nav a::after { content: ""; position: absolute; inset: auto 0 calc((3rem - var(--bar)) / 2 - 1px); height: 3px; background: transparent; }
+.page-bar nav a[aria-current] { color: var(--spw-ink); }
+.page-bar nav a[aria-current]::after { background: var(--spw-copper); }
+.page-bar .button { min-height: 3rem; margin-left: auto; padding-block: .5rem; white-space: nowrap; }
+.js .page-bar:not(.is-stuck) .button { visibility: hidden; }
+
+/* ---------- Facts ---------- */
+
+.facts { padding: var(--band) var(--side); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.columns > div { display: flex; flex-direction: column; align-items: flex-start; padding-top: 1.75rem; border-top: 1px solid var(--spw-rule); }
+.columns p { max-width: 38rem; font-size: var(--lead); line-height: 1.6; }
+.columns strong { font-weight: 640; }
+.columns .text-link { margin-top: auto; padding-top: .75rem; min-height: 3.75rem; background-position: 0 calc(50% + .375rem + .78em); }
+
+/* ---------- Panel ---------- */
+
+.panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: clamp(2rem, 4vw, 4.5rem);
+  margin-inline: var(--inset); padding: var(--band) var(--edge); border-radius: var(--round); background: var(--night); color: var(--on-night);
+}
+.panel h2 { max-width: 14ch; }
+.panel .face { display: block; width: 5rem; height: 5rem; margin-bottom: 1.5rem; }
+.panel ol { margin: 0; padding: 0; list-style: none; counter-reset: item; }
+.panel li { display: grid; grid-template-columns: clamp(2.25rem, 4vw, 4rem) minmax(0, 1fr); padding-block: clamp(1.4rem, 2.1vw, 2rem); border-top: 1px solid rgb(251 238 224 / 26%); counter-increment: item; font-size: clamp(1.375rem, 1.15rem + .85vw, 1.875rem); font-weight: 460; font-stretch: 106%; line-height: 1.28; letter-spacing: -.018em; }
+.panel li:first-child { padding-top: 0; border-top: 0; }
+.panel li:last-child { padding-bottom: 0; }
+.panel li::before { content: counter(item); color: var(--amber); }
+.panel li p { max-width: 27ch; }
+
+/* ---------- Plain ---------- */
+
+.plain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: clamp(2rem, 4vw, 4.5rem); padding: var(--band) var(--side); }
+.plain h2 { max-width: 11ch; }
+.plain p { max-width: 40rem; font-size: var(--lead); line-height: 1.6; }
+.plain p + p { margin-top: 1.5rem; }
+.related { display: flex; flex-wrap: wrap; gap: .25rem 2.25rem; margin-top: 1.5rem; }
+
+/* ---------- Consultation ---------- */
+
+.service .consultation { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: clamp(2rem, 4vw, 4.5rem); margin-top: 0; padding-block: var(--band); animation: none; }
+.service .consultation::before { display: none; }
+.service .location { font-size: clamp(2rem, 1.4rem + 2.3vw, 3.5rem); }
+.service .request { box-shadow: none; }
+.service .request h2 { font-size: clamp(1.625rem, 1.4rem + .8vw, 2rem); }
+
+@media (min-width: 64.01rem) {
+  .service .request form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+  .service .request form > :not(.field) { grid-column: 1 / -1; }
+}
+
+/* ---------- Narrower and shorter screens ---------- */
+
+@media (max-width: 64rem) {
+  .service h1 { font-size: clamp(2.3rem, 1.1rem + 5.4vw, 4rem); }
+  .intro { min-height: 0; padding-bottom: 0; }
+  .intro-copy { gap: 1.5rem; }
+  .scene-slot { position: relative; inset: auto; width: 100%; height: var(--stage); }
+  .intro::after { display: none; }
+  .intro { --stage: clamp(24rem, 82vw, 40rem); }
+  .intro:not(.is-live, .is-drawn) { background: linear-gradient(#171818 calc(100% - var(--stage)), transparent calc(100% - var(--stage) * .7)), url("divide.webp") max(50% - var(--stage) * .41, 100%) 100% / auto var(--stage) no-repeat #171818; }
+  .intro .pause { right: auto; left: 1rem; bottom: 1.25rem; }
+}
+@media (max-width: 52rem) {
+  .service { --bar: 4rem; }
+  .page-bar nav { display: none; }
+  .page-bar { gap: .75rem; }
+  .page-bar a.page-name:not(.button) { font-size: 1rem; }
+  .page-bar .button { padding-inline: .8rem; }
+  .columns, .panel, .plain, .service .consultation { grid-template-columns: minmax(0, 1fr); }
+  .service :is(.panel h2, .plain h2) { max-width: none; }
+  .service .consultation { padding-inline: 1.25rem; }
+}
+@media (max-width: 24rem) {
+  .columns .text-link { padding-top: .75rem; }
+  .page-bar .button { white-space: normal; }
+}
+@media (min-width: 64.01rem) and (max-width: 78rem) {
+  .intro-copy p { max-width: 27rem; }
+  .scene-slot { left: 50%; }
+}
+@media (max-height: 50rem) and (min-width: 64.01rem) {
+  .service h1 { font-size: clamp(2.3rem, min(1rem + 3.7vw, 9svh), 5.25rem); }
+  .intro { padding-top: 8.75rem; }
+  .intro-copy { gap: 1.25rem; }
+  .intro-copy p { font-size: 1.125rem; }
+  .service .actions { margin-top: 1.25rem; }
+}

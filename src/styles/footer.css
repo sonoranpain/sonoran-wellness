@@ -1,5 +1,28 @@
-.site-footer {
-  border-block-start: 1px solid var(--color-border);
-  padding-block: var(--space-3);
-  color: var(--color-muted);
+@scope (.site-footer) {
+  :scope { background: var(--spw-ink); color: var(--spw-paper); }
+  .footer-inner { max-width: 95rem; margin-inline: auto; padding: clamp(3rem, 6vw, 6rem) calc(var(--edge) + var(--inset)) 1rem; }
+  .footer-main { display: grid; grid-template-columns: minmax(13rem, 1.5fr) 1fr 1fr auto; gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }
+  .footer-id .brand { display: inline-block; width: fit-content; padding: .85rem 1.15rem; border-radius: var(--spw-radius); background: var(--spw-paper); }
+  .footer-id .brand img { width: 10.5rem; }
+  .footer-id p { margin-top: 1rem; color: var(--on-night-soft); font-size: 1rem; }
+  .footer-label { margin-bottom: .6rem; color: var(--amber); font-size: 1rem; font-weight: 650; }
+  nav { display: flex; flex-direction: column; align-items: flex-start; }
+  nav a, .footer-legal a { display: inline-flex; align-items: center; min-height: 3rem; color: var(--spw-paper); font-size: 1rem; text-decoration: none; }
+  a:hover, a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
+  nav a:hover, .footer-legal a:hover { color: var(--amber); }
+  .footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; margin-top: clamp(2rem, 5vw, 4.5rem); padding-top: .75rem; border-top: 1px solid var(--spw-copper); }
+  .footer-legal small { color: var(--on-night-soft); font-size: .9375rem; }
+  @media (max-width: 64rem) {
+    .footer-main { grid-template-columns: 1.35fr 1fr 1fr; }
+    .footer-main > .button { grid-row: 2; justify-self: start; }
+  }
+  @media (max-width: 42rem) {
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .footer-id, .footer-main > .button { grid-column: 1 / -1; }
+    .footer-main > .button { grid-row: auto; }
+  }
+  @media (max-width: 26rem) {
+    .footer-main { grid-template-columns: 1fr; }
+    .footer-legal { align-items: flex-start; flex-direction: column; }
+  }
 }

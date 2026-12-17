@@ -5,7 +5,7 @@ type ButtonProps =
   | (ComponentPropsWithoutRef<"a"> & { href: string });
 
 export function Button({ className, ...props }: ButtonProps) {
-  const buttonClassName = className ? `site-button ${className}` : "site-button";
+  const buttonClassName = className ? `button ${className}` : "button";
 
   if (props.href !== undefined) {
     return <a {...props} className={buttonClassName} />;

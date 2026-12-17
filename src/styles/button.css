@@ -1,24 +1,34 @@
-.site-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 2.75rem;
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  cursor: pointer;
-  font-weight: 650;
-  text-align: center;
-  text-decoration: none;
+@scope (.first-light) {
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+  min-height: 3.25rem; padding: .75rem 1.5rem;
+  border: 0; border-radius: var(--spw-radius);
+  background: var(--spw-terracotta); color: var(--spw-white);
+  font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none;
+  transition: background-color var(--quick), color var(--quick), box-shadow .4s var(--settle), transform .4s var(--settle);
 }
+.button:hover { background: var(--spw-terracotta-hover); color: var(--spw-white); }
+.button:active { transform: scale(.985); transition-duration: .08s; }
+.button-light { background: var(--spw-white); color: var(--spw-terracotta); box-shadow: 0 10px 40px -12px rgb(20 5 2 / 55%); }
+.button-light:hover { background: var(--spw-sand); color: var(--spw-terracotta-hover); box-shadow: 0 16px 50px -12px rgb(20 5 2 / 70%); }
 
-.site-button:hover:not(:disabled) {
-  background: var(--color-accent-hover);
+/* Links carry an arrow that leans the way it points. The underline redraws itself on hover. */
+.text-link {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 3rem;
+  font-size: 1.0625rem; font-weight: 560; text-decoration: none;
 }
-
-.site-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+.text-link::before { content: none; }
+.text-link::after, .hero .button::after {
+  content: ""; flex: none; width: 1rem; height: 1rem; background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+  transition: transform .5s var(--settle);
+}
+.text-link:hover::after, .hero .button:hover::after { transform: translateX(.3rem); }
+.text-link.is-outside::after { transform: rotate(-45deg); }
+.text-link.is-outside:hover::after { transform: translate(.15rem, -.15rem) rotate(-45deg); }
+.text-link {
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + .78em) / calc(100% - 1.55rem) 1px no-repeat;
+}
+.text-link:hover { animation: redraw .7s var(--settle); }
+@keyframes redraw { from { background-size: 0 1px; } to { background-size: calc(100% - 1.55rem) 1px; } }
 }

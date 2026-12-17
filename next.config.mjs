@@ -1,8 +1,8 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
-  turbopack: {
-    root: import.meta.dirname,
-  },
+  // Callback arguments contain contact details.
+  logging: { serverFunctions: false },
+  turbopack: { root: import.meta.dirname },
 };
 
 export default nextConfig;

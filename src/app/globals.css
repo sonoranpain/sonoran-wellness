@@ -1,105 +1,112 @@
+/* Proposed website tokens. Sample sources and contrast pairs are in ../brand-guidelines.md. */
 :root {
-  color-scheme: light;
-  --color-canvas: #fbfaf6;
-  --color-surface: #f1f3ec;
-  --color-text: #212b24;
-  --color-muted: #526157;
-  --color-border: #d8ded3;
-  --color-accent: #314e3e;
-  --color-accent-hover: #243e30;
-  --color-on-accent: #fff;
-  --color-focus: #276043;
-  --font-body: system-ui, sans-serif;
-  --font-heading: Georgia, serif;
-  --space-1: 0.5rem;
-  --space-2: 0.75rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --page-gutter: clamp(1rem, 5vw, 3rem);
-  --content-width: 68rem;
-  --radius: 0.375rem;
+  --spw-terracotta: #952B08;
+  --spw-copper: #DE711E;
+  --spw-ink: #1B1F1F;
+  --spw-sand: #FBEEE0;
+  --spw-paper: #FDF7F2;
+  --spw-white: #FFFFFF;
+  --spw-terracotta-hover: #742307;
+  --spw-muted: #57514C;
+  --spw-field-border: #807368;
+  --spw-rule: #DBCDBE;
+
+  --spw-font-display: Georgia, "Times New Roman", serif;
+  --spw-font-body: system-ui, sans-serif;
+  --spw-type-h1: clamp(2.5rem, 1.85rem + 2.8vw, 4rem);
+  --spw-type-h2: clamp(1.75rem, 1.35rem + 1.65vw, 2.625rem);
+  --spw-type-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --spw-type-body: 1.125rem;
+  --spw-type-lead: 1.25rem;
+  --spw-type-label: 1rem;
+
+  --spw-space-1: 0.25rem;
+  --spw-space-2: 0.5rem;
+  --spw-space-3: 1rem;
+  --spw-space-4: 1.5rem;
+  --spw-space-5: 2rem;
+  --spw-section-gap: clamp(3rem, 7vw, 5.5rem);
+  --spw-gutter: clamp(1rem, 4vw, 3rem);
+  --spw-container: 72rem;
+  --spw-measure: 66ch;
+  --spw-radius: 0.375rem;
+  --spw-control-height: 3rem;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
 }
+
+:root {
+  color-scheme: light;
+  --sans: "Mona Sans", system-ui, sans-serif;
+  --display: clamp(2.3rem, max(min(10.6vw, 2.7rem), min(1.02rem + 5.15vw, 10.6svh)), 6rem);
+  --title: clamp(2.05rem, 1.35rem + 3.3vw, 4.4rem);
+  --lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+
+  --inset: clamp(8px, 1vw, 14px);
+  --round: clamp(16px, 1.8vw, 26px);
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(5rem, 11vw, 10rem);
+
+  --night: var(--spw-ink);
+  --on-night: var(--spw-sand);
+  --on-night-soft: #D9C8B9;
+  --amber: #F6B26B;
+
+  /* One set of timings for everything that moves. */
+  --settle: cubic-bezier(.16, 1, .3, 1);
+  --quick: .24s;
+  --calm: 1s;
+
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--color-canvas);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  line-height: 1.6;
+  background: var(--spw-paper);
+  color: var(--spw-ink);
+  font: 400 1.125rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-h1,
-p {
-  margin: 0;
-}
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, summary { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+[hidden] { display: none !important; }
+::selection { background: #F6C79D; color: var(--spw-ink); }
 
-h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(2.75rem, 8vw, 5.25rem);
-  font-weight: 400;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
-}
+h1, h2, h3 { font-weight: 460; font-stretch: 112%; text-wrap: balance; }
+h1 { font-size: var(--display); line-height: 1; letter-spacing: -.038em; }
+h2 { font-size: var(--title); line-height: 1.04; letter-spacing: -.034em; }
+h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.018em; }
+p { text-wrap: pretty; }
+.keep { white-space: nowrap; }
 
-a {
-  color: inherit;
-}
+.lead { font-size: var(--lead); line-height: 1.55; }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+a { color: var(--spw-terracotta); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+a:hover { color: var(--spw-terracotta-hover); text-decoration-thickness: 2px; }
 
-img,
-video {
-  display: block;
-  max-inline-size: 100%;
-  block-size: auto;
-}
+:focus-visible { outline: 3px solid var(--spw-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--spw-white); }
+#main:focus, #consultation:focus, #receipt-title:focus { outline: none; box-shadow: none; }
 
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
+.sr-only, .skip-link:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
+.skip-link:focus { position: fixed; z-index: 30; top: 1rem; left: 1rem; padding: .75rem 1rem; background: var(--spw-white); }
 
-.site-shell {
-  display: grid;
-  min-block-size: 100vh;
-  min-block-size: 100svh;
-  grid-template-rows: auto 1fr auto;
-}
-
-.site-container {
-  inline-size: min(100% - 2 * var(--page-gutter), var(--content-width));
-  margin-inline: auto;
-}
-
-.site-main {
-  display: grid;
-}
-
-.site-home {
-  display: grid;
-  align-items: center;
-  background: var(--color-surface);
-  padding-block: clamp(4rem, 12vw, 9rem);
-}
-
-.site-home__content {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.site-home__content p {
-  max-inline-size: 42ch;
-  color: var(--color-muted);
-  font-size: clamp(1.0625rem, 2.5vw, 1.375rem);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

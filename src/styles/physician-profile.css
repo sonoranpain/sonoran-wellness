@@ -1,0 +1,89 @@
+@scope (.physician-profile) {
+  :scope {
+    --profile-band: clamp(3.75rem, 7vw, 7rem);
+    --profile-edge: calc(var(--inset) + var(--edge));
+  }
+
+  .profile-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas: "title portrait" "intro portrait";
+    align-content: center;
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+    min-height: min(52rem, 94svh);
+    margin: var(--inset);
+    padding: clamp(9rem, 14vh, 11rem) var(--edge) clamp(2.5rem, 6vw, 6rem);
+    border-radius: var(--round);
+    background: radial-gradient(ellipse at 87% 84%, #63321e, transparent 64%), var(--night);
+    color: var(--spw-paper);
+  }
+  .profile-opening h1 { grid-area: title; align-self: end; max-width: 9ch; }
+  .profile-intro { grid-area: intro; max-width: 36rem; }
+  .profile-intro .button { margin-top: 1.75rem; }
+  .profile-portrait {
+    grid-area: portrait;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 29rem);
+    aspect-ratio: 1 / 1.06;
+    overflow: hidden;
+    border-radius: 48% 48% var(--round) var(--round);
+    background: var(--spw-sand) url("/images/portrait-desert.webp") center / cover;
+  }
+  .profile-portrait img { position: absolute; inset: auto 0 0; width: 100%; }
+
+  .profile-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 1.5rem clamp(3rem, 8vw, 8rem);
+    padding: var(--profile-band) var(--profile-edge);
+  }
+  .profile-section h2 { max-width: 15ch; font-size: clamp(2rem, 1.4rem + 2.3vw, 3.5rem); }
+  .profile-section p, .profile-invitation p { max-width: 57ch; font-size: var(--lead); }
+  .profile-visit {
+    margin-inline: var(--inset);
+    padding-inline: var(--edge);
+    border-radius: var(--round);
+    background: var(--spw-sand);
+  }
+  .profile-links { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.5rem; }
+  .profile-invitation {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    margin: var(--inset);
+    --ridge-height: clamp(5rem, 13vw, 12rem);
+    padding: var(--profile-band) var(--edge) calc(var(--ridge-height) + 1.75rem);
+    border-radius: var(--round);
+    background: var(--spw-paper);
+    text-align: center;
+  }
+  .profile-invitation::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--ridge-height);
+    background: url("/images/ridge-day.webp") center 78% / cover;
+    mask-image: linear-gradient(transparent, black 45%);
+    pointer-events: none;
+  }
+  .profile-invitation h2 { max-width: 20ch; }
+
+  @media (max-width: 48rem) {
+    .profile-opening {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "title" "portrait" "intro";
+      padding-top: 8.5rem;
+      min-height: auto;
+    }
+    .profile-opening h1 { max-width: 15ch; }
+    .profile-portrait { justify-self: start; width: min(100%, 24rem); aspect-ratio: 1.35; }
+    .profile-portrait img { top: -2%; bottom: auto; }
+    .profile-section { grid-template-columns: minmax(0, 1fr); }
+    .profile-section h2 { max-width: 22ch; }
+  }
+}

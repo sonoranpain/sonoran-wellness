@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint . --max-warnings 0",
+    "test": "node --test tests/consultation.test.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "start": "next start"
   },

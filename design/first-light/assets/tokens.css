@@ -1,0 +1,34 @@
+/* Proposed website tokens. Sample sources and contrast pairs are in ../brand-guidelines.md. */
+:root {
+  --spw-terracotta: #952B08;
+  --spw-copper: #DE711E;
+  --spw-ink: #1B1F1F;
+  --spw-sand: #FBEEE0;
+  --spw-paper: #FDF7F2;
+  --spw-white: #FFFFFF;
+  --spw-terracotta-hover: #742307;
+  --spw-muted: #57514C;
+  --spw-field-border: #807368;
+  --spw-rule: #DBCDBE;
+
+  --spw-font-display: Georgia, "Times New Roman", serif;
+  --spw-font-body: system-ui, sans-serif;
+  --spw-type-h1: clamp(2.5rem, 1.85rem + 2.8vw, 4rem);
+  --spw-type-h2: clamp(1.75rem, 1.35rem + 1.65vw, 2.625rem);
+  --spw-type-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --spw-type-body: 1.125rem;
+  --spw-type-lead: 1.25rem;
+  --spw-type-label: 1rem;
+
+  --spw-space-1: 0.25rem;
+  --spw-space-2: 0.5rem;
+  --spw-space-3: 1rem;
+  --spw-space-4: 1.5rem;
+  --spw-space-5: 2rem;
+  --spw-section-gap: clamp(3rem, 7vw, 5.5rem);
+  --spw-gutter: clamp(1rem, 4vw, 3rem);
+  --spw-container: 72rem;
+  --spw-measure: 66ch;
+  --spw-radius: 0.375rem;
+  --spw-control-height: 3rem;
+}

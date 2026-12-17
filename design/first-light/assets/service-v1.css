@@ -1,0 +1,153 @@
+/* Service page template. Loads after home.css, which holds the type, header, form, footer, and reveals.
+   Five blocks, always in this order:
+     .hero      a close cell as the horizon, headline left, introduction right
+     .reading   the main explanation, beside the same cell in daylight
+     .ask       one full-width panel with the page's largest idea
+     .visit     plain copy beside a line study, with the related links
+     .consultation   the shared form, unchanged from the homepage */
+
+.service { --display: clamp(2.3rem, max(min(10.2vw, 2.7rem), min(1rem + 4.35vw, 10svh)), 5.75rem); }
+
+.desktop-nav [aria-current], .site-footer nav [aria-current] { background-size: 100% 1px; }
+
+.site-footer nav [aria-current] { justify-self: start; }
+
+/* ---------- Opening ---------- */
+
+.service .opening > section { overflow: clip; }
+.service .hero { align-items: start; padding: clamp(9.75rem, 19svh, 12rem) calc(var(--edge) + var(--inset)) 0; }
+.service .hero-copy {
+  display: grid; grid-template-columns: minmax(0, 1fr) min(34rem, 48%); gap: 2rem; align-items: start;
+  width: 100%; max-width: none;
+}
+.service .hero-side > p { max-width: 34rem; font-size: var(--lead); line-height: 1.5; }
+.service .hero-side { padding-top: .5rem; }
+.service .actions { margin-top: 1.75rem; column-gap: 1.25rem; }
+.text-link.is-down::after { transform: rotate(90deg); }
+.text-link.is-down:hover::after, .hero .text-link.is-down:hover::after { transform: translateY(.25rem) rotate(90deg); }
+
+/* The box is the whole cell. Only its upper edge is on screen. */
+.service .hero .cell-slot { --r: max(43vw, 66svh); top: 56svh; right: auto; left: calc(61vw - var(--r)); width: calc(var(--r) * 2); transform: none; }
+
+/* ---------- Reading ---------- */
+
+.reading {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem);
+  --size: min(62vw, 112svh);
+  padding: var(--gap) calc(var(--edge) + var(--inset));
+}
+.live-scene .reading { padding-top: 92svh; scroll-margin-top: -80svh; }
+.reading .cell-slot { position: sticky; top: calc(50svh - var(--size) / 2); align-self: start; width: var(--size); margin-left: 3vw; }
+.reading-copy.evidence { margin: 0; }
+.reading-copy h2 { max-width: 10ch; }
+.reading-copy .ruled { max-width: 40rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.reading-copy .ruled > div { padding-block: 2rem; }
+.reading-copy .ruled p { font-size: var(--lead); line-height: 1.55; }
+.reading-copy strong { font-weight: 620; }
+.reading-copy .text-link { margin-top: .75rem; }
+
+/* ---------- Panel: the questions ---------- */
+
+.ask {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  margin: var(--inset); border-radius: var(--round); background: var(--night); color: var(--on-night);
+}
+/* The photograph crops both arms, so it always runs past the sides of its column. */
+.ask-portrait { position: relative; overflow: hidden; min-height: 30rem; background: url("portrait-desert.webp") center / cover, #FBE3CB; }
+.ask-portrait img { position: absolute; bottom: 0; left: 50%; width: max(108%, 24rem); max-width: none; transform: translateX(-50%); }
+.ask-copy { padding: clamp(4.5rem, 9vw, 8.5rem) var(--edge) clamp(4rem, 8vw, 7.5rem) clamp(2rem, 6.5vw, 7rem); }
+.ask h2 { max-width: 13ch; }
+.ask ol { margin: clamp(2.5rem, 4.5vw, 4rem) 0 0; padding: 0; list-style: none; counter-reset: ask; }
+.ask li {
+  position: relative; display: grid; grid-template-columns: clamp(2.5rem, 5vw, 4.5rem) minmax(0, 1fr); align-items: baseline;
+  padding-block: clamp(1.4rem, 2.2vw, 2rem); counter-increment: ask;
+}
+.ask li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(251 238 224 / 28%); transform-origin: left; }
+.ask li::after { content: counter(ask); grid-area: 1 / 1; color: var(--amber); font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 460; line-height: 1.25; }
+.ask li p { grid-column: 2; max-width: 26ch; font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 460; font-stretch: 106%; line-height: 1.25; letter-spacing: -.018em; }
+
+/* ---------- Visit ---------- */
+
+.visit {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: center;
+  padding: var(--gap) calc(var(--edge) + var(--inset));
+}
+.visit h2 { max-width: 11ch; }
+.visit .lead { max-width: 37rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.visit .private { max-width: 37rem; margin-top: 1.75rem; padding: 1.5rem 1.75rem; border-radius: 12px; background: var(--spw-sand); }
+.related { display: flex; flex-wrap: wrap; gap: .25rem 2.25rem; margin-top: 1.5rem; }
+#joint { width: 100%; height: clamp(30rem, 92svh, 54rem); }
+
+/* ---------- Arrivals ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-side > p, .hero-side > .actions { animation: rise-in 1.2s var(--settle) .5s both; }
+  .hero-side > .actions { animation-delay: .64s; }
+
+  .js .ask ol[data-arrive] > li::before { transition: transform 1.3s var(--settle); transition-delay: calc(var(--n, 0) * 120ms); }
+  .js .ask ol[data-arrive] > li > p, .js .ask ol[data-arrive] > li::after { transition: opacity .9s var(--settle), transform var(--calm) var(--settle); transition-delay: calc(var(--n, 0) * 120ms + 100ms); }
+  .js .ask ol[data-arrive]:not(.is-in) > li::before { transform: scaleX(0); }
+  .js .ask ol[data-arrive]:not(.is-in) > li::after { opacity: 0; }
+
+  @supports (animation-timeline: view()) {
+    .ask { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
+  }
+}
+
+/* ---------- Without the live scene ---------- */
+
+html:not(.live-scene) .service .hero { background: #100A09 url("limb.webp") 60% bottom / cover; }
+html:not(.live-scene) .reading .cell-slot { width: min(100%, 38rem); margin-left: 0; top: 12svh; background: url("cell-day.webp") center / contain no-repeat; }
+html:not(.js) #joint { display: block; background: url("joint.webp") center / contain no-repeat; }
+
+/* ---------- Narrower and shorter screens ---------- */
+
+@media (max-width: 64rem) {
+  .service .hero-copy { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .service .hero h1 { max-width: 13ch; }
+  /* The still is 44% cell and 56% sky, so this height leaves the same amount of cell in view. */
+  html:not(.live-scene) .service .hero {
+    --still: max(calc(var(--show) * 2.27), 64vw);
+    background: linear-gradient(#100A09 calc(100% - var(--still)), transparent calc(100% - var(--still) * .6)), url("limb.webp") 60% bottom / auto var(--still) no-repeat #100A09;
+  }
+  .ask-portrait img { width: max(108%, 31rem); }
+  /* The cell follows the copy, so longer text never runs over its edge. */
+  .service .hero { --show: max(13rem, 34svh); grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; }
+  .service .hero .cell-slot {
+    --r: max(30rem, 46vw);
+    position: static; width: calc(var(--r) * 2); margin: 4.25rem 0 calc(var(--show) - var(--r) * 2) calc(58vw - var(--r) - var(--edge) - var(--inset));
+  }
+}
+
+@media (max-width: 52rem) {
+  .service .hero { --show: 12rem; padding-top: 9.5rem; }
+  .service .hero .cell-slot { margin-top: 2.25rem; }
+  .reading, .visit { grid-template-columns: minmax(0, 1fr); }
+  .reading { --size: min(120vw, 40rem); }
+  .live-scene .reading { padding-top: 62svh; scroll-margin-top: calc(11rem - 62svh - var(--size)); }
+  .reading .cell-slot { position: relative; top: 0; grid-row: 1; margin: 0 0 0 10vw; }
+  .reading-copy h2 { max-width: none; }
+  .visit h2 { max-width: none; }
+  .visit .private { padding: 1.25rem; }
+  #joint { height: min(130vw, 40rem); }
+}
+
+@media (max-width: 42rem) {
+  .ask { grid-template-columns: minmax(0, 1fr); }
+  .ask-copy { grid-row: 1; padding: 4rem 1.25rem 3.5rem; }
+  .ask-portrait { min-height: 0; height: 112vw; }
+  .ask-portrait img { width: 106%; }
+}
+
+@media (max-height: 53rem) and (min-width: 64.01rem) {
+  .service .hero { padding-top: clamp(9.5rem, 20svh, 10.25rem); }
+  .service .hero h1 { font-size: min(var(--display), 4.1vw); }
+  .service .hero-side > p { font-size: 1.1875rem; }
+  .service .hero .cell-slot { top: 62svh; }
+}
+
+/* The two actions stack here, so the cell sits lower. */
+@media (min-width: 64.01rem) and (max-width: 79.5rem) {
+  .service .hero .cell-slot { top: max(66svh, 33.5rem); }
+}

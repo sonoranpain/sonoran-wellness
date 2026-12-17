@@ -1,31 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { en } from "@/i18n/en";
+import { indexSite, metadataBase } from "@/lib/site";
 import "./globals.css";
 import "@/styles/header.css";
 import "@/styles/footer.css";
 import "@/styles/button.css";
+import "@/styles/first-light.css";
+import "@/styles/stem-cell-therapy.css";
+import "@/styles/physician-profile.css";
+import "@/styles/patient-pages.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: en.siteName,
-    template: `%s | ${en.siteName}`,
-  },
-  description: en.siteDescription,
+  metadataBase,
+  robots: { index: indexSite, follow: indexSite },
+  title: { default: en.siteName, template: `%s | ${en.siteName}` },
+  description: en.home.description,
 };
 
+export const viewport: Viewport = { themeColor: "#FDF7F2" };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <body className="site-shell">
-        <Header />
-        <main className="site-main" id="main-content" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
-      </body>
-    </html>
-  );
+  return <html lang="en"><body>{children}</body></html>;
 }

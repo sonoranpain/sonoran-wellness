@@ -1,30 +1,71 @@
+@scope (.first-light) {
+/* ---------- Header ---------- */
+
 .site-header {
-  border-block-end: 1px solid var(--color-border);
-  padding-block: var(--space-1);
+  position: fixed; z-index: 20; inset: 0 0 auto;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  transition: transform .6s var(--settle);
 }
+.site-header.is-away { transform: translateY(calc(-100% - var(--round) - var(--inset))); }
+.site-header.is-compact { position: relative; inset: auto; }
 
-.site-header__home {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  color: var(--color-accent);
-  font-size: 1.125rem;
-  font-weight: 650;
-  text-decoration: none;
+/* The lockup needs a light ground, so the scene is cut away around it. */
+.brand { display: block; flex: none; }
+.brand img { width: clamp(10.5rem, 13.6vw, 12.25rem); }
+.site-header .brand {
+  position: relative;
+  padding: clamp(.75rem, 1.1vw, 1.1rem) clamp(1.1rem, 1.8vw, 1.75rem) clamp(.8rem, 1.2vw, 1.2rem) clamp(1rem, 1.6vw, 1.6rem);
+  background: var(--spw-paper);
+  border-bottom-right-radius: var(--round);
 }
-
-.site-header__home:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.site-header .brand::before, .site-header .brand::after {
+  content: ""; position: absolute; width: var(--round); height: var(--round);
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--round) - .5px), var(--spw-paper) var(--round));
 }
+.site-header .brand::before { top: var(--inset); left: 100%; }
+.site-header .brand::after { top: 100%; left: var(--inset); }
 
-.site-header__skip-link {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: var(--space-1);
-  inset-inline-start: var(--page-gutter);
+.desktop-nav {
+  display: flex; align-items: center; gap: clamp(1.1rem, 2.1vw, 2.25rem);
+  padding: calc(var(--inset) + 1.1rem) calc(var(--inset) + 1.35rem) 0 0;
 }
+.desktop-nav a:not(.button) {
+  display: inline-flex; align-items: center; min-height: 3rem;
+  color: var(--spw-white); font-size: 1rem; font-weight: 520; text-decoration: none;
+}
+.desktop-nav a:not(.button) {
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + .82em) / 0 1px no-repeat; transition: background-size .5s var(--settle), color var(--quick);
+}
+.desktop-nav a:not(.button):hover, .desktop-nav a:not(.button)[aria-current="page"] { background-size: 100% 1px; }
+.desktop-nav .button { min-height: 3rem; background: var(--spw-white); color: var(--spw-terracotta); }
+.desktop-nav .button:hover { background: var(--spw-sand); }
 
-.site-header__skip-link:not(:focus) {
-  clip-path: inset(50%);
+.site-header.is-bar { align-items: center; background: var(--spw-paper); box-shadow: 0 1px 0 var(--spw-rule); }
+.is-bar .brand { padding-block: .7rem; border-radius: 0; }
+.is-bar .brand img { width: 10.5rem; }
+.is-bar .brand::before, .is-bar .brand::after { display: none; }
+.is-bar .desktop-nav { padding-top: 0; }
+.is-bar .desktop-nav a:not(.button) { color: var(--spw-ink); }
+.is-bar .desktop-nav .button { background: var(--spw-terracotta); color: var(--spw-white); }
+.is-bar .desktop-nav .button:hover { background: var(--spw-terracotta-hover); }
+
+.mobile-menu { display: none; position: relative; margin: calc(var(--inset) + .75rem) calc(var(--inset) + .75rem) 0 0; }
+.mobile-menu summary {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.15rem;
+  border-radius: var(--spw-radius); background: var(--spw-white); color: var(--spw-ink);
+  font-size: 1rem; font-weight: 600; list-style: none;
+}
+.mobile-menu summary::-webkit-details-marker { display: none; }
+.mobile-menu nav {
+  position: absolute; top: calc(100% + .5rem); right: 0;
+  display: grid; width: min(19rem, calc(100vw - 2.5rem)); padding: 1rem;
+  border-radius: 12px; background: var(--spw-white); box-shadow: 0 24px 60px rgb(60 20 5 / 28%);
+}
+.mobile-menu nav a:not(.button) {
+  display: flex; align-items: center; min-height: 3rem; padding-inline: .5rem;
+  color: var(--spw-ink); font-weight: 520; text-decoration: none;
+}
+.mobile-menu nav .button { margin-bottom: .5rem; }
+.is-bar .mobile-menu { margin: 0 1rem 0 0; }
+.is-bar .mobile-menu summary { background: var(--spw-sand); }
 }
